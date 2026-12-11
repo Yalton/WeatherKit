@@ -82,6 +82,7 @@ public partial class WeatherDirector : Node
 
     public override void _Ready()
     {
+        KitLive.Announce();
         _rng.Randomize();
 
         Cycle = new DayCycle(DayDuration, TimeScale, StartTime, StartDay);

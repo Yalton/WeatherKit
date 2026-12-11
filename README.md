@@ -17,26 +17,53 @@ it does not ship rain. See below.
 | `DayCycle.cs` | `DayCycle` (the clock) and `SunModel` (sun colour, ambience mix). |
 | `WeatherSelector.cs` | `WeatherSelector` (rotation) and `WeatherBlend` (interpolation). |
 | `WeatherDirector.cs` | The `Node` that runs it and emits signals. |
+| `KitLive.cs` | Prints the `[WeatherKit] live` marker once per process. |
 
-No `Log.cs`: nothing here logs.
+No `Log.cs`: the only output is the one-time liveness marker.
 
 ## Install
 
-The repository is private, so whoever installs it needs access to
-`repo.billbert.co`.
-
-As a submodule, if you want `git pull` to bring updates:
-
 ```bash
-git submodule add git@repo.billbert.co:yalt/WeatherKit.git addons/WeatherKit
+git submodule add git@repo.billbert.co:artifactory/WeatherKit.git addons/WeatherKit
 ```
 
-Or copy the folder into `res://addons/WeatherKit/`. There is no build step and no
-dependencies, so a plain copy works exactly as well and is easier to edit in
-place — which the porting caveats below assume you may want to.
+Submodule only: do not copy or edit the kit's files. If you already committed the
+folder inline, `git rm -r --cached addons/WeatherKit` first; `git submodule add`
+refuses a path that is already in the index.
 
-If you already committed the folder inline, `git rm -r --cached addons/WeatherKit`
-first; `git submodule add` refuses a path that is already in the index.
+## Wiring
+
+No autoload. Add a `WeatherDirector` node to your level (or create it in code),
+point it at the sun and environment, and give it your weather resources:
+
+```csharp
+using Godot;
+using WeatherKit;
+
+public partial class World : Node3D
+{
+    [Export] public WeatherResource Clear { get; set; } = null!;
+    [Export] public WeatherResource Rain { get; set; } = null!;
+
+    public override void _Ready()
+    {
+        var director = new WeatherDirector
+        {
+            DayDuration = 1200f,
+            Sun = GetNode<DirectionalLight3D>("Sun"),
+            Environment = GetNode<WorldEnvironment>("WorldEnvironment"),
+        };
+        director.Weathers.Add(Clear);
+        director.Weathers.Add(Rain);
+        director.DayChanged += day => GD.Print($"day {day}");
+        AddChild(director);   // its _Ready prints "[WeatherKit] live" once
+    }
+}
+```
+
+Running the game prints `[WeatherKit] live` once, when the first director
+becomes ready or the first `DayCycle`, `SunModel` or `WeatherSelector` is
+created.
 
 ## Scope — what you do and do not get
 

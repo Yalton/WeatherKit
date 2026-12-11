@@ -32,6 +32,7 @@ public sealed class DayCycle
     public DayCycle(float dayDuration = 86400f, float timeScale = 100f,
                     float startTime = 0f, int startDay = 1)
     {
+        KitLive.Announce();
         DayDuration = dayDuration;
         TimeScale = timeScale;
         Day = Math.Max(1, startDay);
@@ -105,6 +106,9 @@ public sealed class DayCycle
 /// </remarks>
 public sealed class SunModel
 {
+    /// <summary>Creates one. The first kit object in a process prints the liveness marker.</summary>
+    public SunModel() => KitLive.Announce();
+
     public float SunriseStart { get; set; } = 0.2f;
     public float SunrisePeak { get; set; } = 0.25f;
     public float SunsetStart { get; set; } = 0.75f;

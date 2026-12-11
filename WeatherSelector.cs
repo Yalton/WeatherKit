@@ -18,6 +18,9 @@ namespace WeatherKit;
 /// </remarks>
 public sealed class WeatherSelector
 {
+    /// <summary>Creates one. The first kit object in a process prints the liveness marker.</summary>
+    public WeatherSelector() => KitLive.Announce();
+
     private sealed class Entry
     {
         public int Index;
@@ -110,6 +113,9 @@ public sealed class WeatherSelector
 /// <summary>Blends two weathers into the snapshot a renderer should use.</summary>
 public static class WeatherBlend
 {
+    // The first use of any kit type prints the liveness marker.
+    static WeatherBlend() => KitLive.Announce();
+
     /// <summary>
     /// Interpolates every visual field. <paramref name="t"/> is clamped, so a caller that
     /// overshoots its transition gets the destination rather than an extrapolated sky.

@@ -1,0 +1,20 @@
+name: WeatherKit
+ecosystem: godot-csharp
+version: 0.1.0
+summary: "Day/night cycle and weighted weather changes driving sun, sky, fog and rain."
+replaces:
+  - "a day and night cycle with a moving sun"
+  - "random weather changes such as rain or fog"
+  - "sky and ambient colour that follow the time of day"
+  - "skipping to the next day when the player sleeps"
+install: "git submodule add git@repo.billbert.co:artifactory/WeatherKit.git addons/WeatherKit"
+setup: []
+entry:
+  - "WeatherDirector"
+  - "DayCycle"
+  - "WeatherSelector"
+  - "WeatherResource"
+liveness: "[WeatherKit] live"
+docs: README.md
+example: README.md#wiring
+test: "godot --headless --path ../WeatherKit.demo -- --smoke"
